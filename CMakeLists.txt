@@ -18,8 +18,8 @@ target_sources(app PRIVATE
     src/ui/screens/scr_settings.c
     src/ui/screens/scr_about.c
     src/ui/screens/scr_media.c
-    src/ui/screens/scr_terminal.c
     src/ui/time_state.c
+    src/ui/screens/scr_terminal.c
     src/assets/logo.c
 )
 

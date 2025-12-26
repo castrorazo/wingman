@@ -10,7 +10,6 @@ extern const struct pwm_dt_spec led_pwm;
 
 /* Widget pointers */
 static lv_obj_t *brightness_slider;
-static lv_obj_t *status_label;
 
 /* State */
 static int brightness = 50;
@@ -20,12 +19,6 @@ static lv_obj_t *clock_container;
 static lv_obj_t *time_label;
 static lv_obj_t *date_label;
 static lv_obj_t *day_label;
-
-static void update_status(void)
-{
-    lv_label_set_text_fmt(status_label, "B:%d%%",
-                          brightness);
-}
 
 static void brightness_slider_event_cb(lv_event_t *e)
 {
@@ -40,7 +33,7 @@ static void brightness_slider_event_cb(lv_event_t *e)
 
 static void update_clock_display(void)
 {
-    time_state_t *ts = time_state_get();
+    time_state_t *ts = time_state_get();  /* THIS LINE WAS MISSING */
     
     /* Time - 12 hour format with AM/PM */
     int display_hour = ts->hours % 12;
@@ -65,7 +58,6 @@ void scr_dashboard_create(lv_obj_t *parent)
     lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 0);
     ui_style_title(title);
-
 
     /* Brightness slider */
     lv_obj_t *bright_lbl = lv_label_create(parent);
@@ -115,8 +107,6 @@ void scr_dashboard_create(lv_obj_t *parent)
 
 void scr_dashboard_update(uint32_t tick_count)
 {
-    /* Update temperature every 5 seconds */
-
     /* Update clock every second (assuming 100ms tick) */
     if ((tick_count % 1000) == 0) {
         time_state_tick();

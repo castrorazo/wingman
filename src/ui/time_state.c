@@ -4,13 +4,13 @@ static time_state_t shared_time = {
     .hours = 10,
     .minutes = 36,
     .seconds = 0,
-    .day = 25,
+    .day = 26,
     .month = 12,
     .year = 25,
-    .day_of_week = 4
+    .day_of_week = 5  /* Friday */
 };
 
-static const char *days[] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+static const char *days[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
 static const char *months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 
